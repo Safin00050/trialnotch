@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+:root {
+  --tn-canvas: #131d2b;
+  --tn-card: rgba(25, 39, 56, 0.88);
+  --tn-panel: rgba(29, 46, 66, 0.86);
+  --tn-recessed: rgba(14, 24, 37, 0.92);
+  --tn-border: #2b3f59;
+  --tn-border-input: #314968;
+  --tn-ivory: #f4f1ea;
+  --tn-silver: #b8c7d9;
+  --tn-steel: #859ab2;
+  --tn-gold: #3B82C4;
+  --tn-gold-hover: #4E95D6;
+}
+
+@theme inline {
+  --font-serif: var(--font-newsreader), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--tn-canvas);
+  color: var(--tn-ivory);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.tn-card {
+  background: var(--tn-card);
+  border: 1px solid var(--tn-border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 2px 8px rgba(6, 12, 20, 0.28), 0 16px 36px -20px rgba(4, 9, 16, 0.55);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.tn-card-hover:hover {
+  transform: translateY(-2px);
+  border-color: #3d5a7e;
+  box-shadow: 0 4px 12px rgba(6, 12, 20, 0.34), 0 20px 40px -20px rgba(4, 9, 16, 0.65);
+}
+
+@keyframes tnWordReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes tnPanelEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes tnPulseSoft {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.86);
+  }
+}
+
+.tn-word-reveal {
+  animation: tnWordReveal 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.tn-panel-enter {
+  animation: tnPanelEnter 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.tn-pulse-dot {
+  animation: tnPulseSoft 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tn-word-reveal,
+  .tn-panel-enter,
+  .tn-pulse-dot {
+    animation: none;
+  }
+  .tn-card-hover:hover {
+    transform: none;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+}
